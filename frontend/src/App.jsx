@@ -161,7 +161,7 @@ export default function App() {
     setWeather(null);
     setShowSuggestions(false);
     try {
-      const res = await fetch(`http://127.0.0.1:5000/weather?city=${encodeURIComponent(forCity)}`);
+      const res = await fetch(`https://skycast-weather-app.onrender.com/weather?city=${encodeURIComponent(forCity)}`);
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
         throw new Error(err.error || `Server ${res.status}`);
