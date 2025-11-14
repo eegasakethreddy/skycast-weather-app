@@ -1,0 +1,249 @@
+﻿/* ---------- Base / Reset ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body,#root { height: 100%; }
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  background: linear-gradient(180deg,#0f172a,#071029);
+  color: #0b1220;
+}
+
+/* ---------- App root backgrounds ---------- */
+.app-root { min-height: 100vh; display:flex; align-items:center; justify-content:center; padding:28px; transition:background 400ms ease; }
+.bg-default { background: linear-gradient(180deg,#0f172a,#071029); }
+.bg-warm { background: linear-gradient(180deg,#ffecd2,#fcb69f); }
+.bg-mild { background: linear-gradient(180deg,#e0f7fa,#c5e1ff); }
+.bg-cool { background: linear-gradient(180deg,#dbeafe,#c7d2fe); }
+
+.main-wrap { width:100%; max-width:1100px; margin: 0 auto; }
+
+/* top / controls */
+.top { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px; }
+.brand { display:flex; align-items:center; gap:12px; color:#fff; }
+.logo { font-size:30px; background:rgba(255,255,255,0.06); padding:10px; border-radius:10px; }
+.brand h1 { font-size:22px; letter-spacing:0.6px; }
+.tag { font-size:12px; opacity:0.9; }
+
+/* controls container wraps input + buttons + suggestions */
+.controls { display:flex; gap:10px; align-items:center; position:relative; }
+.controls input {
+  width:320px; max-width:44vw; min-width:140px; padding:10px 12px; border-radius:10px; border:none;
+  background:rgba(255,255,255,0.12); color:#fff; outline:none; font-size:14px;
+}
+.controls .btn { padding:10px 14px; border-radius:10px; cursor:pointer; border:none; font-weight:700; }
+.btn.primary { background:#fff; color:#0b1220; }
+.btn.ghost { background: rgba(255,255,255,0.12); color:#fff; }
+
+/* suggestions dropdown */
+.suggestions {
+  position:absolute;
+  top:46px; /* just under input */
+  left:0;
+  width:320px;
+  max-width:44vw;
+  background: rgba(255,255,255,0.95);
+  color:#0b1220;
+  border-radius:8px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.45);
+  overflow:hidden;
+  z-index:60;
+}
+.suggestions li {
+  padding:10px 12px;
+  border-bottom:1px solid rgba(0,0,0,0.06);
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+}
+.suggestions li .s-name { font-weight:700; }
+.suggestions li .s-sub { font-size:12px; opacity:0.75; margin-top:4px; }
+.suggestions li:hover,
+.suggestions li.active { background: rgba(0,0,0,0.06); }
+
+/* rest of layout unchanged from previous theme */
+.notice { padding:12px 14px; border-radius:10px; margin-bottom:12px; color:#fff; background:rgba(0,0,0,0.25); }
+.notice.error { background: rgba(255,60,60,0.14); border:1px solid rgba(255,255,255,0.04); }
+
+.hero { display:flex; justify-content:center; margin:18px 0; }
+.hero-card { max-width:760px; width:100%; background:rgba(255,255,255,0.06); padding:22px; border-radius:14px; color:#fff; box-shadow:0 8px 30px rgba(0,0,0,0.25); text-align:center; }
+.quick { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+.quick button { background:rgba(255,255,255,0.08); color:#fff; padding:8px 10px; border-radius:10px; border:none; font-weight:700; }
+
+.loader-wrap { display:flex; flex-direction:column; align-items:center; gap:10px; margin:18px 0; color:#fff; }
+.spinner { width:52px; height:52px; border-radius:50%; border:5px solid rgba(255,255,255,0.12); border-top:5px solid #fff; animation:spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loader-text { color:#fff; font-weight:700; }
+
+.card-area { display:flex; flex-direction:column; gap:16px; margin-top:12px; }
+
+.weather-card {
+  display:flex; align-items:center; justify-content:space-between; gap:18px;
+  background:rgba(255,255,255,0.08); padding:18px; border-radius:14px; color:#fff;
+  box-shadow:0 12px 40px rgba(2,6,23,0.5); backdrop-filter: blur(8px);
+}
+.left { display:flex; flex-direction:column; gap:10px; }
+.place .city { font-size:20px; font-weight:800; }
+.meta { font-size:12px; opacity:0.95; }
+.meta.small { font-size:11px; opacity:0.85; margin-top:4px; }
+.extras { font-size:14px; opacity:0.95; }
+
+.right { display:flex; flex-direction:column; align-items:center; gap:8px; min-width:130px; }
+.icon-wrap { width:110px; height:110px; display:flex; align-items:center; justify-content:center; border-radius:16px; background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03)); }
+.svg-icon { width:72px; height:72px; color:#fff; opacity:0.95; }
+.temp { font-size:36px; font-weight:900; }
+
+.forecast { background: rgba(255,255,255,0.04); padding:12px; border-radius:12px; color:#fff; }
+.forecast h3 { font-size:14px; margin-bottom:8px; }
+.forecast-row { display:flex; gap:12px; overflow-x:auto; padding-bottom:8px; }
+.day { min-width:110px; padding:12px; border-radius:10px; background: rgba(255,255,255,0.02); text-align:center; }
+.dname { font-weight:800; margin-bottom:6px; }
+.dhi { color:#ffedd5; font-weight:800; }
+.dlo { color:#dbeafe; opacity:0.95; }
+
+.footer { margin-top:18px; text-align:center; color:rgba(255,255,255,0.9); opacity:0.95; font-size:13px; }
+
+@media (max-width:840px) {
+  .controls input { width:200px; }
+  .weather-card { flex-direction:row; gap:12px; }
+  .right { min-width:100px; }
+}
+@media (max-width:560px) {
+  .top { flex-direction:column; align-items:stretch; gap:12px; }
+  .controls { justify-content:center; }
+  .brand { justify-content:center; }
+  .controls input { width:100%; }
+  .weather-card { flex-direction:column; align-items:center; text-align:center; }
+  .left { align-items:center; }
+}
+/* ADAPTIVE FONT COLORS BASED ON BACKGROUND */
+.bg-default {
+  color: #ffffff !important;
+}
+
+.bg-warm,
+.bg-mild,
+.bg-cool {
+  color: #1a1a1a !important;
+}
+
+/* Make all text inside cards adapt according to background */
+.bg-warm .weather-card,
+.bg-warm .forecast,
+.bg-warm .hero-card,
+.bg-warm .notice,
+.bg-warm .footer,
+.bg-warm .quick button,
+.bg-warm input,
+.bg-warm .btn,
+.bg-warm .day {
+  color: #1a1a1a !important;
+}
+
+.bg-mild .weather-card,
+.bg-mild .forecast,
+.bg-mild .hero-card,
+.bg-mild .notice,
+.bg-mild .footer,
+.bg-mild .quick button,
+.bg-mild input,
+.bg-mild .btn,
+.bg-mild .day {
+  color: #1a1a1a !important;
+}
+
+.bg-cool .weather-card,
+.bg-cool .forecast,
+.bg-cool .hero-card,
+.bg-cool .notice,
+.bg-cool .footer,
+.bg-cool .quick button,
+.bg-cool input,
+.bg-cool .btn,
+.bg-cool .day {
+  color: #1a1a1a !important;
+}
+
+/* Ensure buttons remain visible */
+.bg-warm .btn.primary,
+.bg-mild .btn.primary,
+.bg-cool .btn.primary {
+  background: #000 !important;
+  color: #fff !important;
+}
+
+.bg-warm .btn.ghost,
+.bg-mild .btn.ghost,
+.bg-cool .btn.ghost {
+  background: rgba(0,0,0,0.1) !important;
+  color: #000 !important;
+}
+
+/* Inputs readable */
+.bg-warm input,
+.bg-mild input,
+.bg-cool input {
+  background: rgba(0,0,0,0.05) !important;
+  color: #000 !important;
+}
+
+/* Main temperature number always bold and visible */
+.temp {
+  color: inherit !important; 
+  font-weight: 900;
+}
+/* Make low temp style same as high temp */
+.dlo {
+  color: var(--accent) !important;
+  font-weight: 800 !important;
+}
+
+/* Todays min temp inside main weather card */
+.minmax .min {
+  color: var(--accent) !important;
+  font-weight: 800 !important;
+}
+/* Temperature Dynamic Colors */
+.temp-cold   { color: #4da3ff !important; font-weight: 800; }
+.temp-cool   { color: #3e79d1 !important; font-weight: 800; }
+.temp-warm   { color: #ff9f43 !important; font-weight: 800; }
+.temp-hot    { color: #ff4d4d !important; font-weight: 800; }
+.temp-cold { color: #4da3ff !important; font-weight: 800; }
+.temp-cool { color: #3e79d1 !important; font-weight: 800; }
+.temp-warm { color: #ff9f43 !important; font-weight: 800; }
+.temp-hot  { color: #ff4d4d !important; font-weight: 800; }
+/* Force SkyCast title + subtitle to always be black */
+.header h1,
+.header .sub {
+    color: #000 !important;
+}
+/* --- PREMIUM HEADER STYLING --- */
+
+/* Make SkyCast title bold, sharp, premium */
+.header h1 {
+    font-weight: 900 !important;
+    letter-spacing: -0.5px;
+    color: #000 !important;
+    text-shadow: 0px 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Make subtitle stylish, modern, and readable */
+.header .sub {
+    color: #000 !important;
+    font-size: 1.05rem;
+    font-weight: 500;
+    opacity: 0.9;
+    letter-spacing: 0.5px;
+    text-shadow: 0px 1px 5px rgba(0,0,0,0.12);
+    margin-top: -6px;
+}
+
+/* Smooth header shadow for premium look */
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    /* soft bottom shadow */
+    box-shadow: 0px 6px 20px rgba(0,0,0,0.08);
+    border-radius: 0 0 12px 12px;
+}
